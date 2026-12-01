@@ -51,6 +51,8 @@ record is a single Markdown file in [`decisions/`](decisions/).
 - [0008](decisions/0008-align-package-versioning-with-application-boundaries.md): align package
   versioning with application boundaries.
 
+- [0009](decisions/0009-minimize-implementation-comments.md): minimize implementation comments.
+
 ## Read a decision
 
 Each EDR starts with front matter that gives its `title`, `status`, `date`, and
