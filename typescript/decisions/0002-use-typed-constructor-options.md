@@ -18,7 +18,7 @@ can obscure their meaning and make constructor contracts harder to evolve.
 ## Decision
 
 Constructors accepting arguments must accept a single options object with
-an explicitly defined type.
+an explicitly defined type. Name the constructor parameter `opts`.
 
 Use named properties to express required and optional dependencies and
 configuration. Provide sensible defaults where appropriate.
@@ -71,7 +71,7 @@ interface RetryOptions {
 }
 
 class Retry {
-  constructor(options: RetryOptions) {
+  constructor(opts: RetryOptions) {
     // Initialize from options.
   }
 }
