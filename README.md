@@ -53,6 +53,9 @@ record is a single Markdown file in [`decisions/`](decisions/).
 
 - [0009](decisions/0009-minimize-implementation-comments.md): minimize implementation comments.
 
+- [0010](decisions/0010-independent-replaceability-of-behavior.md): require
+  independent replaceability of behavior and sensible defaults.
+
 ## Read a decision
 
 Each EDR starts with front matter that gives its `title`, `status`, `date`, and
