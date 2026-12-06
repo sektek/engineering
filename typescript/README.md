@@ -1,0 +1,18 @@
+# TypeScript Engineering
+
+Engineering decisions specific to TypeScript projects at SEKTEK.
+
+See [Scope and Authority](decisions/0000-scope-and-authority.md) for the
+relationship to [general engineering decisions](../README.md).
+
+## Decisions
+
+- [0001](decisions/0001-prefer-typescript-access-modifiers.md): prefer
+  TypeScript access modifiers over JavaScript hard-private fields.
+- [0002](decisions/0002-use-typed-constructor-options.md): use typed options
+  objects for constructors accepting arguments.
+
+## Propose a decision
+
+Follow the [general decision record conventions](../README.md#propose-a-decision),
+using this directory's own numbering sequence and updating this index.
