@@ -25,8 +25,8 @@ part of the component's defined behavior.
 
 Components must:
 
-- Communicate failures through the failure mechanism appropriate to their
-  behavioral contract.
+- Communicate failures using the established failure-handling conventions of
+  the implementation language and the component's behavioral contract.
 - Preserve relevant failure information when translating failures between
   contracts.
 - Not report successful completion when an operation has failed, unless
