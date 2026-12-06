@@ -36,8 +36,9 @@ Observing or reporting a failure does not constitute handling it. Logging,
 instrumentation, and notification of a failure do not remove the requirement
 to propagate it.
 
-Failures occurring outside an operation's execution boundary must be
-communicated according to the component's defined contract.
+When failures cannot propagate directly to a caller, such as failures
+occurring during background operations, the component must define how those
+failures are communicated.
 
 ## Rationale
 
@@ -53,8 +54,8 @@ allowing recovery, fallback, retry, and intentional suppression.
 - Callers can rely on the failure semantics of component contracts.
 - Failure-handling behavior can be composed independently.
 - Components must distinguish between observing and handling failures.
-- Components operating outside a caller's execution boundary must define how
-  failures are communicated.
+- Components whose failures cannot propagate directly to a caller must define
+  how those failures are communicated.
 
 ## Alternatives considered
 
