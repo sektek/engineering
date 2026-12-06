@@ -65,8 +65,8 @@ Providing extensibility alone is insufficient. The granularity at which behavior
 can be replaced determines the effectiveness of that extensibility.
 
 Independent customization complements
-[small, composable components](0002-favor-small-composable-components.md) and
-[minimal component interfaces](0005-favor-minimal-component-interfaces.md).
+[small, composable components](0001-favor-small-composable-components.md) and
+[minimal component interfaces](0004-favor-minimal-component-interfaces.md).
 Sensible defaults preserve ease of use without sacrificing flexibility.
 
 ## Consequences
