@@ -25,6 +25,21 @@ configuration. Provide sensible defaults where appropriate.
 
 Parameterless constructors do not require an options object.
 
+### Exceptions
+
+Value objects may accept one or two positional arguments when those arguments
+represent the value itself rather than dependencies or configuration, and
+have clear, intrinsic meaning within the abstraction. Constructors accepting
+three or more arguments must use an options object unless an external contract
+requires a different signature.
+
+Constructors whose signatures are dictated by an external contract may follow
+that contract, including custom error constructors where appropriate.
+
+Components accepting dependencies or configuration must use typed options
+objects even when accepting only one argument. Argument count alone does not
+justify an exception.
+
 ## Rationale
 
 Named options make construction intent explicit and allow optional
@@ -39,6 +54,8 @@ supports TypeScript's static checking.
 - Optional configuration can be introduced without changing argument order.
 - Constructor contracts require a defined options type.
 - Simple constructors may require additional syntax.
+- Value objects can retain concise construction where positional arguments
+  express the value directly.
 
 ## Alternatives considered
 
@@ -60,4 +77,14 @@ class Retry {
 }
 
 const retry = new Retry({ attempts: 3 });
+```
+
+A value object may use positional arguments when their meaning is intrinsic:
+
+```typescript
+class Duration {
+  constructor(readonly milliseconds: number) {}
+}
+
+const duration = new Duration(500);
 ```
