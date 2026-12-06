@@ -137,7 +137,7 @@ application behaves. Flow tests verify the resulting behavior rather than
 relying on the correctness of each component in isolation.
 
 This complements
-[EDR 0002: Favor Small, Composable Components with Focused Responsibilities](./0002-favor-small-composable-components.md).
+[EDR 0001: Favor Small, Composable Components with Focused Responsibilities](./0001-favor-small-composable-components.md).
 
 ### Expose infrastructure contract discrepancies
 

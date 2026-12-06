@@ -50,7 +50,7 @@ responsibilities apparent in the component structure.
 
 Limiting inline implementations encourages developers to identify and extract
 distinct responsibilities, reinforcing
-[EDR 0002: Favor Small, Composable Components with Focused Responsibilities](./0002-favor-small-composable-components.md).
+[EDR 0001: Favor Small, Composable Components with Focused Responsibilities](./0001-favor-small-composable-components.md).
 
 ### Encourage independent testing
 
@@ -59,7 +59,7 @@ tests to verify behavior that should also be independently unit tested.
 
 Extracting distinct responsibilities into independently testable components
 reinforces the complementary roles of unit tests and flow tests established in
-[EDR 0003: Require End-to-End Integration Tests for Application Flows](./0003-require-end-to-end-integration-tests.md).
+[EDR 0002: Require End-to-End Integration Tests for Application Flows](./0002-require-end-to-end-integration-tests.md).
 
 ### Preserve composition readability
 
