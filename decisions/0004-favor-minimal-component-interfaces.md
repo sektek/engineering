@@ -22,7 +22,7 @@ without considering their semantic differences can obscure the responsibilities
 they represent.
 
 This decision complements
-[EDR 0002: Favor Small, Composable Components with Focused Responsibilities](./0002-favor-small-composable-components.md)
+[EDR 0001: Favor Small, Composable Components with Focused Responsibilities](./0001-favor-small-composable-components.md)
 by applying its principles to component contracts.
 
 ## Decision

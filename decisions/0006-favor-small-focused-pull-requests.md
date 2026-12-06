@@ -50,7 +50,7 @@ changes.
 
 These benefits apply to both human and agent reviewers.
 
-[Small, composable components with focused responsibilities](0002-favor-small-composable-components.md)
+[Small, composable components with focused responsibilities](0001-favor-small-composable-components.md)
 provide natural boundaries for decomposing changes.
 
 ## Consequences
@@ -91,7 +91,7 @@ it into an order processing flow can be delivered as separate pull requests:
 
 1. Implement the predicate and its unit tests.
 2. Incorporate the predicate into the flow and add the relevant
-   [end-to-end integration tests](0003-require-end-to-end-integration-tests.md).
+   [end-to-end integration tests](0002-require-end-to-end-integration-tests.md).
 
 Each pull request must satisfy its applicable verification requirements before
 proceeding to the next stage of development.
