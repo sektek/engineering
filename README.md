@@ -17,9 +17,14 @@ their respective scope.
 A decision that takes precedence within a specific scope does not supersede
 the EDR for other projects.
 
+Language-specific decisions extend these general decisions and apply to projects
+using the corresponding language. More specific organizational, team, or project
+decisions retain precedence within their scope.
+
 ## Contents
 
-- [`decisions/`](decisions/): engineering decision records (EDRs).
+- [`decisions/`](decisions/): language-independent engineering decision records (EDRs).
+- [`typescript/`](typescript/README.md): TypeScript engineering decisions.
 
 ### Decisions
 
@@ -27,34 +32,30 @@ An engineering decision record (EDR) captures one engineering decision: the
 context that led to it, what we decided, and the tradeoffs we accepted. Each
 record is a single Markdown file in [`decisions/`](decisions/).
 
-- [0001](decisions/0001-prefer-typescript-access-modifiers.md): prefer
-  TypeScript `private` and `protected` over JavaScript `#` hard-private
-  fields.
-
-- [0002](decisions/0002-favor-small-composable-components.md): favor small, composable components with focused
+- [0001](decisions/0001-favor-small-composable-components.md): favor small, composable components with focused
   responsibilities.
 
-- [0003](decisions/0003-require-end-to-end-integration-tests.md): require end-to-end
+- [0002](decisions/0002-require-end-to-end-integration-tests.md): require end-to-end
   integration tests for application flows.
 
-- [0004](decisions/0004-limit-inline-functions.md): limit inline functions to
+- [0003](decisions/0003-limit-inline-functions.md): limit inline functions to
   single expressions.
 
-- [0005](decisions/0005-favor-minimal-component-interfaces.md): favor minimal,
+- [0004](decisions/0004-favor-minimal-component-interfaces.md): favor minimal,
   responsibility-focused component interfaces.
 
-- [0006](decisions/0006-use-conventional-commits.md): use Conventional Commits.
+- [0005](decisions/0005-use-conventional-commits.md): use Conventional Commits.
 
-- [0007](decisions/0007-favor-small-focused-pull-requests.md): favor small, focused
+- [0006](decisions/0006-favor-small-focused-pull-requests.md): favor small, focused
   pull requests.
 
-- [0008](decisions/0008-align-package-versioning-with-application-boundaries.md): align package
+- [0007](decisions/0007-align-package-versioning-with-application-boundaries.md): align package
   versioning with application boundaries.
 
-- [0009](decisions/0009-minimize-implementation-comments.md): minimize implementation comments.
+- [0008](decisions/0008-minimize-implementation-comments.md): minimize implementation comments.
 
-- [0010](decisions/0010-independent-replaceability-of-behavior.md): require
-  independent replaceability of behavior and sensible defaults.
+- [0009](decisions/0009-independent-replaceability-of-behavior.md): require
+  independent replaceability of behavior.
 
 ## Read a decision
 
@@ -76,6 +77,9 @@ Record a decision when it affects more than one repository, or when someone
 joining a project would otherwise have to ask why it works that way. Decisions
 that affect a single repository belong in that repository's own documentation.
 
+Choose the applicable scope first. Language-specific records use their own
+numbering sequence and index.
+
 1. Pick the next number. Find the highest-numbered file in
    [`decisions/`](decisions/) and add one.
 2. Create `decisions/NNNN-short-description.md`. Use four digits for `NNNN`
@@ -83,8 +87,8 @@ that affect a single repository belong in that repository's own documentation.
 3. Add the front matter and the six sections described in
    [Read a decision](#read-a-decision). Copy the structure of an existing
    record, such as
-   [0001](decisions/0001-prefer-typescript-access-modifiers.md).
-4. Add the record to the [Decisions](#decisions) table in this file.
+   [0001](decisions/0001-favor-small-composable-components.md).
+4. Add the record to the [Decisions](#decisions) list in this file.
 5. Open a pull request. Merging the pull request accepts the decision.
 
 Don't edit an accepted record to reverse it. Write a new record that
