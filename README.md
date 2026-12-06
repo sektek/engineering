@@ -57,6 +57,9 @@ record is a single Markdown file in [`decisions/`](decisions/).
 - [0009](decisions/0009-independent-replaceability-of-behavior.md): require
   independent replaceability of behavior.
 
+- [0010](decisions/0010-component-failure-propagation.md): require component
+  failure propagation.
+
 ## Read a decision
 
 Each EDR starts with front matter that gives its `title`, `status`, `date`, and
