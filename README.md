@@ -60,6 +60,9 @@ record is a single Markdown file in [`decisions/`](decisions/).
 - [0010](decisions/0010-component-failure-propagation.md): require component
   failure propagation.
 
+- [0011](decisions/0011-isolate-implementation-dependencies.md): isolate
+  implementation dependencies.
+
 ## Read a decision
 
 Each EDR starts with front matter that gives its `title`, `status`, `date`, and
