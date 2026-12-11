@@ -13,8 +13,8 @@ relationship to [general engineering decisions](../README.md).
   objects for constructors accepting arguments.
 - [0003](decisions/0003-component-event-emission.md): use a consistent
   component event emission contract.
-- [0004](decisions/0004-prefer-types-unless-intentionally-extensible.md): prefer
-  types unless a contract is intentionally extensible.
+- [0004](decisions/0004-types-and-interfaces.md): reserve interfaces for
+  intentional extension or class implementation.
 
 ## Propose a decision
 
