@@ -11,6 +11,8 @@ relationship to [general engineering decisions](../README.md).
   TypeScript access modifiers over JavaScript hard-private fields.
 - [0002](decisions/0002-use-typed-constructor-options.md): use typed options
   objects for constructors accepting arguments.
+- [0003](decisions/0003-component-event-emission.md): use a consistent
+  component event emission contract.
 
 ## Propose a decision
 
