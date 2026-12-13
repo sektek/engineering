@@ -22,6 +22,9 @@ Use `interface` for object contracts intentionally designed to be extended or
 implemented by a class.
 Use `type` for all other type definitions.
 
+Base options contracts intended to be extended by specialized implementations
+must use `interface`. Options contracts not intended for extension use `type`.
+
 Always use `type` for function signatures. Functions are intended to be
 implemented and used, not extended.
 
@@ -71,11 +74,24 @@ class StaticProvider<T> implements Provider<T> {
 }
 ```
 
+Use interfaces for base options and options that extend them:
+
+```typescript
+interface ProviderOptions {
+  timeout: number;
+}
+
+interface HttpProviderOptions extends ProviderOptions {
+  url: string;
+}
+```
+
 Use a type alias for a concrete data structure or function signature:
 
 ```typescript
-type ProviderOptions = {
-  timeout: number;
+type Point = {
+  x: number;
+  y: number;
 };
 
 type Operation<T> = () => Promise<T>;
