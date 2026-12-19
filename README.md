@@ -63,6 +63,8 @@ record is a single Markdown file in [`decisions/`](decisions/).
 - [0011](decisions/0011-isolate-implementation-dependencies.md): isolate
   implementation dependencies.
 
+- [0012](decisions/0012-require-signed-commits.md): require signed commits.
+
 ## Read a decision
 
 Each EDR starts with front matter that gives its `title`, `status`, `date`, and
