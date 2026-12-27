@@ -23,8 +23,9 @@ and testing.
 
 ## Decision
 
-**Limit inline functions that supply component behavior during production
-application flow composition to a single expression.**
+**Prefer simple, single-expression inline functions when supplying component
+behavior during production application flow composition.** Inline functions
+in this scope must consist of a single expression.
 
 Application flow composition configures and connects components to fulfill an
 application requirement. This includes supplying function-based components,
@@ -32,12 +33,15 @@ such as providers, predicates, processors, and handlers, to other components.
 The rule applies to the responsibility of the code, not its location: a class
 method that assembles an application flow is subject to the rule.
 
-This constraint applies to the function's implementation, not the number of
-physical lines it occupies. A single expression does not automatically justify
-inlining behavior. Extract multistatement callbacks, complex expressions, or
-independently meaningful responsibilities into named functions or components
-that can be unit tested independently of the flow. Unit test nontrivial
-extracted behavior separately from the flow tests.
+Keep simple behavior inline when it clearly communicates intent and does not
+warrant a separate component. Do not extract a simple expression solely because
+it is inline. The single-expression constraint applies to the implementation,
+not the number of physical lines it occupies. A single expression does not
+automatically justify inlining complex behavior. Extract multistatement
+callbacks, complex expressions, or independently meaningful responsibilities
+into named functions or components that can be unit tested independently of
+the flow. Unit test nontrivial extracted behavior separately from the flow
+tests.
 
 Callbacks used internally to implement a component's own responsibility are
 outside the scope of this decision. Do not extract internal callbacks solely
@@ -81,6 +85,9 @@ distinguish component relationships from application behavior.
 
 ### Recognize the benefits of inlining
 
+Simple inline expressions can improve flow readability by keeping trivial
+behavior visible at the point of composition, without unnecessary indirection.
+
 Inlining can improve test readability by keeping test-specific behavior close
 to the setup and expectations that depend on it.
 
@@ -104,8 +111,8 @@ components and writing corresponding unit tests, diminishing this advantage.
 - Additional abstraction for behavior that might otherwise be expressed
   concisely.
 
-We accept these tradeoffs while preserving the benefits of inlining in tests
-and prototypes.
+We accept these tradeoffs while preserving the benefits of inlining simple
+behavior in application flows, tests, and prototypes.
 
 ## Alternatives considered
 
@@ -130,8 +137,17 @@ introducing unnecessary indirection.
 
 ### Inline simple behavior
 
-Use inline functions for simple expressions that do not warrant independent
-components.
+Prefer inline functions for simple expressions that do not warrant independent
+components. For example, a provider that selects an optional event identifier
+should remain inline when the component's contract permits that result:
+
+```typescript
+const component = new MyComponent({
+  provider: event => event?.id,
+});
+```
+
+A simple predicate is another example:
 
 ```typescript
 const channel = new FilterChannel({
