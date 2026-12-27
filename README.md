@@ -38,7 +38,7 @@ record is a single Markdown file in [`decisions/`](decisions/).
 - [0002](decisions/0002-require-end-to-end-integration-tests.md): require end-to-end
   integration tests for application flows.
 
-- [0003](decisions/0003-limit-inline-functions.md): prefer simple single-expression
+- [0003](decisions/0003-limit-inline-functions.md): permit simple single-expression
   inline functions in application flow composition; extract nontrivial behavior.
 
 - [0004](decisions/0004-favor-minimal-component-interfaces.md): favor minimal,

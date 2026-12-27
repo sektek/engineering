@@ -23,9 +23,10 @@ and testing.
 
 ## Decision
 
-**Prefer simple, single-expression inline functions when supplying component
-behavior during production application flow composition.** Inline functions
-in this scope must consist of a single expression.
+**Simple, single-expression inline functions are permitted when supplying
+component behavior during production application flow composition.** This is
+permission to inline simple behavior, not a preference for inline functions
+over named functions or components.
 
 Application flow composition configures and connects components to fulfill an
 application requirement. This includes supplying function-based components,
@@ -33,15 +34,19 @@ such as providers, predicates, processors, and handlers, to other components.
 The rule applies to the responsibility of the code, not its location: a class
 method that assembles an application flow is subject to the rule.
 
-Keep simple behavior inline when it clearly communicates intent and does not
-warrant a separate component. Do not extract a simple expression solely because
-it is inline. The single-expression constraint applies to the implementation,
-not the number of physical lines it occupies. A single expression does not
-automatically justify inlining complex behavior. Extract multistatement
-callbacks, complex expressions, or independently meaningful responsibilities
-into named functions or components that can be unit tested independently of
-the flow. Unit test nontrivial extracted behavior separately from the flow
-tests.
+If an existing function or component already satisfies the required contract,
+supply it directly. Do not wrap a compatible function or component in an
+inline function solely to delegate to it. A simple inline function may adapt
+behavior when the contracts differ, but must satisfy the same single-expression
+constraint.
+
+Do not extract a simple expression solely because it is inline. The
+single-expression constraint applies to the implementation, not the number of
+physical lines it occupies. A single expression does not automatically justify
+inlining complex behavior. Extract multistatement callbacks, complex expressions,
+or independently meaningful responsibilities into named functions or components
+that can be unit tested independently of the flow. Unit test nontrivial
+extracted behavior separately from the flow tests.
 
 Callbacks used internally to implement a component's own responsibility are
 outside the scope of this decision. Do not extract internal callbacks solely
@@ -86,7 +91,8 @@ distinguish component relationships from application behavior.
 ### Recognize the benefits of inlining
 
 Simple inline expressions can improve flow readability by keeping trivial
-behavior visible at the point of composition, without unnecessary indirection.
+behavior visible at the point of composition. Supplying compatible components
+directly avoids unnecessary indirection and makes their relationships visible.
 
 Inlining can improve test readability by keeping test-specific behavior close
 to the setup and expectations that depend on it.
@@ -135,11 +141,35 @@ introducing unnecessary indirection.
 
 ## Implementation guidance
 
-### Inline simple behavior
+### Supply compatible components directly
 
-Prefer inline functions for simple expressions that do not warrant independent
-components. For example, a provider that selects an optional event identifier
-should remain inline when the component's contract permits that result:
+When `MyProcessor` already satisfies the processor contract, supply its instance
+rather than wrapping its operation in an inline function. Avoid this unnecessary
+forwarding callback:
+
+```typescript
+const myProcessor = new MyProcessor();
+
+const myComponent = new MyComponent({
+  processor: event => myProcessor.process(event),
+});
+```
+
+Supply the component directly instead:
+
+```typescript
+const myProcessor = new MyProcessor();
+
+const myComponent = new MyComponent({
+  processor: myProcessor,
+});
+```
+
+### Inline simple behavior when appropriate
+
+Inline functions are permitted for simple expressions that do not warrant
+independent components. For example, a provider that selects an optional event
+identifier is acceptable when the component's contract permits that result:
 
 ```typescript
 const component = new MyComponent({
