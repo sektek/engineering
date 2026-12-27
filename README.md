@@ -39,7 +39,7 @@ record is a single Markdown file in [`decisions/`](decisions/).
   integration tests for application flows.
 
 - [0003](decisions/0003-limit-inline-functions.md): limit inline functions to
-  single expressions.
+  single expressions in application flow composition.
 
 - [0004](decisions/0004-favor-minimal-component-interfaces.md): favor minimal,
   responsibility-focused component interfaces.
