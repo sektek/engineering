@@ -65,6 +65,9 @@ record is a single Markdown file in [`decisions/`](decisions/).
 
 - [0012](decisions/0012-require-signed-commits.md): require signed commits.
 
+- [0013](decisions/0013-deterministic-behavior-over-probabilistic-execution.md):
+  require deterministic behavior where it can reasonably be implemented.
+
 ## Read a decision
 
 Each EDR starts with front matter that gives its `title`, `status`, `date`, and
